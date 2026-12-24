@@ -15,6 +15,7 @@
 
 /* Your project partials — convert these files to `@use "variables";`
    (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "fonts";
 @use "themes";
 @use "layout";
 
@@ -23,7 +24,6 @@
 @use "navbar";
 @use "footer";
 @use "blog";
-@use "publications";
 @use "components";
 @use "utilities";
 
@@ -37,3 +37,7 @@
 @use "font-awesome/brands";
 @use "font-awesome/solid";
 @use "font-awesome/regular";
+
+// Site identity (kept last so that it takes precedence)
+@use "pages";
+@use "publications";

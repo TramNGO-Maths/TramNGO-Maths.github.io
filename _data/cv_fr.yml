@@ -1,0 +1,104 @@
+# French version of _data/cv.yml, shown on /fr/cv/. Keep the two in step.
+# The section names stay in English; their French headings are in _data/i18n.yml.
+# (The workflow that renders a PDF reads cv.yml only.)
+cv:
+  name: Trâm T-B. Ngô
+  label: Mathématicienne
+  email: thibaotram.ngo(at)univ-evry.fr
+  location: Évry, France
+  summary: Probabiliste et statisticienne
+
+  address:
+    street: 23 Bd de France
+    city: Évry
+    region: Île-de-France
+    postalCode: 91037 Évry CEDEX
+    countryCode: FR
+
+  sections:
+    Education:
+      - institution: Université Sorbonne Paris Nord
+        location: Villetaneuse, France
+        area: Mathématiques appliquées
+        studyType: Doctorat
+        start_date: 2016
+        end_date: 2021
+        courses: "Théorèmes limites pour la méthode MLMC pour plusieurs modèles : processus exponentiel Lévy, EDS dirigée par un processus de Lévy à sauts purs et processus de diffusion avec une approximation antithétique"
+        url: https://theses.hal.science/tel-03545234
+        highlights:
+          - Bourse doctorale de la FSMP
+
+      - institution: Université d’Orléans
+        location: Orléans, France
+        area: Mathématiques appliquées
+        studyType: Master
+        start_date: 2015
+        end_date: 2016
+        highlights:
+          - Bourse Erasmus+
+
+    Experience:
+      - company: Université Évry Paris-Saclay
+        position: Post-doctorante
+        location: LaMME
+        start_date: 2024
+        end_date:
+        summary: J’ai collaboré avec les professeurs de mathématiques et continué à donner des cours sur le campus.
+        highlights:
+          - Bourse de la FMJH
+
+      - company: Fédération de recherche en mathématiques des Pays de la Loire FR2962
+        position: Post-doctorante
+        location: LMM
+        start_date: 2023
+        end_date: 2024
+        highlights:
+          - PEPS
+
+      - company: Le Mans Université
+        position: Post-doctorante
+        location: LMM
+        start_date: 2022
+        end_date: 2023
+        highlights:
+          - Projet ANR EFFI
+
+      - company: Université de Rouen Normandie
+        position: Post-doctorante
+        location: LMRS
+        start_date: 2021
+        end_date: 2022
+        highlights:
+          - Projet MaSyComB
+
+      - company: Université Paris-Est Créteil
+        position: ATER (attachée temporaire d’enseignement et de recherche)
+        location: LAMA
+        start_date: 2020
+        end_date: 2021
+
+      - company: Université Sorbonne Paris Nord
+        position: ATER (attachée temporaire d’enseignement et de recherche)
+        location: LAGA
+        start_date: 2019
+        end_date: 2020
+
+    Interests:
+      - name: Probabilités numériques et statistique
+        icon: fa-solid fa-hashtag
+        keywords: "Méthode de Multilevel Monte Carlo, inférence statistique, statistique des processus en finance et en biologie, analyse et modélisation des données longitudinales"
+
+    Languages:
+      - name: Vietnamien
+        summary: "Langue maternelle"
+
+      - name: Français
+        summary: "Courant"
+
+      - name: Anglais
+        summary: "Courant"
+
+    Skills:
+      - name: Programmation
+        icon: fa-solid fa-tag
+        keywords: "LaTeX, Python, R, Matlab"

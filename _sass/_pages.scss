@@ -1,0 +1,794 @@
+/*******************************************************************************
+ * Page components: headers, margin sections, home hero, the path figure,
+ * research index, teaching and activities.
+ *
+ * One idea runs through the site: a narrow left margin holds the dates and
+ * section titles, and the text sits in a single column beside it.
+ ******************************************************************************/
+
+.post-header {
+  margin-bottom: 2.25rem;
+
+  .post-title {
+    margin: 0;
+  }
+
+  .post-description {
+    margin: 0.75rem 0 0;
+    max-width: 38rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons used for the main links
+// ---------------------------------------------------------------------------
+.button-link,
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--site-rule-strong);
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    text-decoration: none;
+  }
+
+  i {
+    color: var(--global-theme-color);
+  }
+
+  span {
+    color: inherit;
+  }
+}
+
+.button-link.is-primary,
+.hero-links li:first-child a {
+  background: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  color: var(--global-bg-color);
+
+  i {
+    color: inherit;
+  }
+
+  &:hover {
+    color: var(--global-bg-color);
+    background: color-mix(in srgb, var(--global-theme-color) 85%, var(--global-text-color));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sections with their title in the margin
+// ---------------------------------------------------------------------------
+.section {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  > .section-title {
+    margin: 0;
+    font-size: 1.45rem;
+  }
+
+  > .section-body {
+    min-width: 0;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Markdown definition lists are used as timelines: years, then the entry.
+.section-body dl {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.6rem 1.5rem;
+  margin: 0;
+
+  dt {
+    padding-top: 0.15rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd {
+    margin: 0;
+    max-width: 40rem;
+  }
+
+  dd p {
+    margin: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Home: hero
+// ---------------------------------------------------------------------------
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  column-gap: 3.5rem;
+  align-items: start;
+}
+
+.hero-name {
+  margin: 0 0 1rem;
+  font-size: clamp(2.6rem, 6.4vw, 4.25rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+}
+
+.hero-role {
+  margin: 0;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.35;
+}
+
+.hero-affiliation {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+}
+
+.hero-lead {
+  max-width: 35rem;
+  margin-top: 1.75rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-portrait {
+  figure,
+  picture {
+    display: block;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 100%;
+    border-radius: 3px;
+  }
+}
+
+.hero-address {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.7;
+
+  span {
+    display: block;
+    color: var(--global-text-color-light);
+  }
+
+  .hero-email {
+    margin-top: 0.35rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Home: the path figure
+// ---------------------------------------------------------------------------
+.paths {
+  margin: 3.5rem 0 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.paths-plot {
+  position: relative;
+  height: 15rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path,
+  line {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .paths-mean {
+    stroke: var(--site-rule-strong);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+  }
+
+  .paths-fine {
+    stroke: var(--global-theme-color);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+
+  .paths-coarse {
+    stroke: var(--site-warm);
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+  }
+
+  .paths-dots {
+    stroke: var(--site-warm);
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+}
+
+.paths-theta {
+  position: absolute;
+  left: 100%;
+  margin-left: 0.4rem;
+  transform: translateY(-50%);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--global-text-color-light);
+}
+
+.paths.is-drawing svg {
+  animation: paths-reveal 1.8s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+@keyframes paths-reveal {
+  from {
+    clip-path: inset(-10% 100% -10% -1%);
+  }
+
+  to {
+    clip-path: inset(-10% -1% -10% -1%);
+  }
+}
+
+.paths-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+}
+
+.paths-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: "";
+      width: 1.4rem;
+      height: 2px;
+      background: var(--global-theme-color);
+    }
+
+    &.is-coarse::before {
+      background: var(--site-warm);
+    }
+  }
+
+  span {
+    color: inherit;
+  }
+}
+
+.paths-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+
+  button {
+    min-height: 2rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--global-divider-color);
+    background: transparent;
+    color: var(--global-text-color-light);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover {
+      color: var(--global-text-color);
+      border-color: var(--site-rule-strong);
+    }
+  }
+}
+
+.paths-levels {
+  display: inline-flex;
+
+  button {
+    margin-left: -1px;
+
+    &:first-child {
+      margin-left: 0;
+      border-radius: 4px 0 0 4px;
+    }
+
+    &:last-child {
+      border-radius: 0 4px 4px 0;
+    }
+
+    &[aria-pressed="true"] {
+      position: relative;
+      color: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+      background: var(--site-wash);
+    }
+  }
+}
+
+.paths-controls .paths-new {
+  border-radius: 4px;
+}
+
+.paths-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+
+  p {
+    flex: 1 1 20rem;
+    max-width: 36rem;
+    margin: 0;
+    color: var(--global-text-color-light);
+  }
+
+  .paths-eq {
+    flex: none;
+    max-width: 100%;
+    height: auto;
+    color: var(--global-text-color);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Home: research index
+// ---------------------------------------------------------------------------
+.theme {
+  & + & {
+    margin-top: 2.25rem;
+  }
+}
+
+.theme-title {
+  margin: 0 0 0.25rem;
+}
+
+.theme.is-plain {
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 0.9rem;
+
+  .theme-title {
+    margin: 0;
+  }
+
+  & + .theme.is-plain {
+    margin-top: 0.9rem;
+  }
+}
+
+.theme-summary {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--global-text-color-light);
+}
+
+.theme-works {
+  margin-top: 0.9rem;
+
+  // Works are listed newest first; the year is part of each line.
+  h2 {
+    display: none;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    border-top: 1px solid var(--global-divider-color);
+  }
+}
+
+a.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  padding: 0.65rem 0;
+  color: var(--global-text-color);
+  text-decoration: none;
+
+  .work-title {
+    transition: color 0.15s ease;
+  }
+
+  .work-venue {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    text-align: right;
+    color: var(--global-text-color-light);
+  }
+
+  &:hover {
+    text-decoration: none;
+
+    .work-title {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+.section-more {
+  margin-top: 2rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+// ---------------------------------------------------------------------------
+// CV
+// ---------------------------------------------------------------------------
+.cv-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 0;
+
+  + article .section:first-child {
+    margin-top: 2.25rem;
+  }
+}
+
+.cv-page {
+  dl.facts {
+    row-gap: 0.6rem;
+  }
+
+  dd {
+    p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.1rem;
+    }
+
+    li {
+      margin: 0.15rem 0;
+    }
+  }
+
+  .cv-title {
+    margin: 0 0 0.1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .cv-place {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+  }
+
+  .cv-summary {
+    margin-top: 0.3rem;
+    font-style: italic;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Teaching and activities: years hang in the margin
+// ---------------------------------------------------------------------------
+.page-teaching,
+.page-activities {
+  padding-left: var(--indent);
+
+  h2 {
+    clear: both;
+    margin: 0 0 1.25rem var(--outdent);
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  * + h2 {
+    margin-top: 3rem;
+  }
+
+  h3 {
+    float: left;
+    clear: left;
+    width: var(--margin-col);
+    margin: 0 0 0 var(--outdent);
+    padding-top: 0.2rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ul {
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    max-width: 44rem;
+    padding: 0.3rem 0;
+  }
+
+  hr {
+    display: none;
+  }
+}
+
+.page-teaching {
+  .role {
+    margin: -0.75rem 0 1.5rem var(--outdent);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+
+  // Course level (Master, Licence).
+  p {
+    margin: 0 0 0.25rem;
+  }
+
+  p em {
+    color: var(--global-text-color-light);
+  }
+
+  ul {
+    margin-bottom: 1.25rem;
+  }
+
+  li a {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0 0.55rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    line-height: 1.7;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+
+.page-activities {
+  h3 {
+    padding-top: 0.55rem;
+  }
+
+  li {
+    padding: 0.4rem 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Smaller screens
+// ---------------------------------------------------------------------------
+@media (max-width: 991.98px) {
+  :root {
+    --margin-col: 8rem;
+    --col-gap: 1.75rem;
+    --indent: 9.75rem;
+    --outdent: -9.75rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: 2rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    display: block;
+  }
+
+  .hero-aside {
+    margin-top: 2rem;
+  }
+
+  .hero-portrait img {
+    aspect-ratio: 1 / 1;
+    object-position: 50% 88%;
+  }
+
+  .hero-role {
+    font-size: 1.25rem;
+  }
+
+  // Main link on its own row, the three profiles sharing the next.
+  .hero-links {
+    gap: 0.5rem;
+
+    li {
+      flex: 1 1 auto;
+    }
+
+    li:first-child {
+      flex-basis: 100%;
+    }
+
+    a {
+      justify-content: center;
+      width: 100%;
+      padding-inline: 0.6rem;
+    }
+  }
+
+  .paths {
+    margin-top: 2.5rem;
+  }
+
+  .paths-plot {
+    height: 11rem;
+    margin-right: 1rem;
+
+    .paths-dots {
+      stroke-width: 6;
+    }
+  }
+
+  .paths-fine {
+    stroke-width: 1;
+  }
+
+  .section {
+    display: block;
+    margin-top: 3rem;
+
+    > .section-title {
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  .section-body dl {
+    display: block;
+
+    dt {
+      padding: 0;
+    }
+
+    dd {
+      margin: 0.15rem 0 1.5rem;
+    }
+
+    dd:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  a.work {
+    display: block;
+
+    .work-title,
+    .work-venue {
+      display: block;
+      text-align: left;
+    }
+  }
+
+  .page-teaching,
+  .page-activities {
+    padding-left: 0;
+
+    h2 {
+      margin-left: 0;
+    }
+
+    h3 {
+      float: none;
+      width: auto;
+      margin: 0 0 0.5rem;
+    }
+
+    .role {
+      margin-left: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .navbar,
+  .paths-controls,
+  .pub-filters,
+  footer {
+    display: none !important;
+  }
+
+  body.fixed-top-nav {
+    padding-top: 0;
+  }
+}

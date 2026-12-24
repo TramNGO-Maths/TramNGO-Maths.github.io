@@ -10,8 +10,8 @@ email: tram.ngo.18@gmail.com
 # Optional: only keep this if you truly have an InspireHEP author page
 # inspirehep_id: 1010907
 
-# Show RSS icon
-rss_icon: true
+# RSS icon (off: the site has no blog posts to feed)
+# rss_icon: true
 
 # Google Scholar profile ID (this is correct for your profile)
 scholar_userid: 2Dsno8wAAAAJ

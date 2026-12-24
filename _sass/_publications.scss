@@ -1,188 +1,353 @@
 /*******************************************************************************
- * Publication and bibliography styles
+ * Publications: year in the margin, one entry per row.
  ******************************************************************************/
 
-@use "variables" as v;
+.pub-filters {
+  margin: 0 0 2.5rem;
+  padding-left: var(--indent);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+}
 
-.publications {
-  margin-top: 2rem;
+.pub-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 
-  h1 {
-    color: var(--global-theme-color);
-    font-size: 2rem;
-    text-align: center;
-    margin-top: 1em;
-    margin-bottom: 1em;
-  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.1rem;
+    padding: 0.2rem 0.85rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--global-text-color);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
 
-  h2 {
-    margin-bottom: 1rem;
+    &:hover {
+      border-color: var(--site-rule-strong);
+    }
 
-    span {
-      font-size: 1.5rem;
+    &[aria-pressed="true"] {
+      border-color: var(--global-text-color);
+      background: var(--global-text-color);
+      color: var(--global-bg-color);
     }
   }
 
-  h2.bibliography {
-    color: var(--global-divider-color);
-    border-top: 1px solid var(--global-divider-color);
-    padding-top: 1rem;
-    margin-top: 2rem;
-    text-align: right;
+  .pub-count {
+    color: inherit;
+    opacity: 0.65;
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pub-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.pub-search {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 19rem;
+  margin: 0;
+  border-bottom: 1px solid var(--site-rule-strong);
+  color: var(--global-text-color-light);
+
+  &:focus-within {
+    border-color: var(--global-theme-color);
   }
 
-  ol.bibliography {
-    list-style: none;
-    padding: 0;
-    margin-top: 0;
+  input {
+    width: 100%;
+    padding: 0.4rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--global-text-color);
+    font: inherit;
+    outline: none;
 
-    li {
-      margin-bottom: 1rem;
-
-      .preview {
-        display: inline-block;
-      }
-
-      .abbr {
-        margin-bottom: 0.5rem;
-
-        abbr {
-          display: inline-block;
-          background-color: var(--global-theme-color);
-          margin-bottom: 0.5rem;
-          color: var(--global-card-bg-color) !important;
-
-          a {
-            color: white;
-
-            &:hover {
-              text-decoration: none;
-            }
-          }
-        }
-
-        .award {
-          color: var(--global-theme-color) !important;
-          border: 1px solid var(--global-theme-color);
-        }
-      }
-
-      .title {
-        font-weight: bolder;
-      }
-
-      .author {
-        a {
-          border-bottom: 1px dashed var(--global-theme-color);
-
-          &:hover {
-            border-bottom-style: solid;
-            text-decoration: none;
-          }
-        }
-
-        > em {
-          border-bottom: 1px solid;
-          font-style: normal;
-        }
-
-        > span.more-authors {
-          color: var(--global-text-color-light);
-          border-bottom: 1px dashed var(--global-text-color-light);
-          cursor: pointer;
-
-          &:hover {
-            color: var(--global-text-color);
-            border-bottom: 1px dashed var(--global-text-color);
-          }
-        }
-      }
-
-      .links {
-        a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
-
-          &:hover {
-            color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
-          }
-        }
-        a.award.btn {
-          border-color: var(--global-highlight-color);
-        }
-      }
-
-      .badges {
-        padding-bottom: 0.5rem;
-        span {
-          display: inline-block;
-          color: v.$black-color;
-          height: 100%;
-          padding-right: 0.5rem;
-          vertical-align: middle;
-
-          &:hover {
-            text-decoration: underline;
-          }
-        }
-      }
-
-      .hidden {
-        font-size: 0.875rem;
-        max-height: 0px;
-        overflow: hidden;
-        text-align: justify;
-        transition-property: 0.15s ease;
-        -moz-transition: 0.15s ease;
-        -ms-transition: 0.15s ease;
-        -o-transition: 0.15s ease;
-        transition: all 0.15s ease;
-
-        p {
-          line-height: 1.4em;
-          margin: 10px;
-        }
-
-        pre {
-          font-size: 1em;
-          line-height: 1.4em;
-          padding: 10px;
-        }
-      }
-
-      .hidden.open {
-        max-height: 100em;
-        transition-property: 0.15s ease;
-        -moz-transition: 0.15s ease;
-        -ms-transition: 0.15s ease;
-        -o-transition: 0.15s ease;
-        transition: all 0.15s ease;
-      }
-
-      div.abstract.hidden {
-        border: dashed 1px var(--global-bg-color);
-      }
-
-      div.abstract.hidden.open {
-        border-color: var(--global-text-color);
-      }
-    }
-    div.award.hidden {
-      border: dashed 1px var(--global-bg-color);
-    }
-    div.award.hidden.open {
-      border-color: var(--global-highlight-color);
+    &::placeholder {
+      color: var(--global-text-color-light);
     }
   }
 }
 
-.citation,
-.citation-number {
-  color: var(--global-theme-color);
+.pub-status {
+  margin: 0.75rem 0 0;
+  color: var(--global-text-color-light);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// publications.js wraps each year in .pub-year. Without the script the two
+// columns still line up; the year just does not stay in view.
+.publications,
+.publications .pub-year {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  align-content: start;
+}
+
+.publications {
+  .pub-year {
+    grid-column: 1 / -1;
+  }
+
+  .pub-year > h2.bibliography {
+    position: sticky;
+    top: var(--nav-offset);
+  }
+
+  h2.bibliography {
+    grid-column: 1;
+    align-self: start;
+    margin: 0;
+    padding-top: 1.35rem;
+    font-size: 1.9rem;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--global-text-color-light);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  ol.bibliography {
+    grid-column: 2;
+    min-width: 0;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--site-rule-strong);
+
+    > li {
+      margin: 0;
+    }
+
+    > li + li {
+      border-top: 1px solid var(--global-divider-color);
+    }
+  }
+}
+
+.pub {
+  padding: 1.4rem 0 1.25rem;
+  scroll-margin-top: var(--nav-offset);
+
+  &.is-target {
+    margin: 0 -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    background: var(--site-wash);
+
+    .pub-panel {
+      background: var(--global-bg-color);
+    }
+  }
+
+  .pub-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.18rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .pub-authors,
+  .pub-venue,
+  .pub-note {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .pub-self {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pub-venue,
+  .pub-note,
+  .pub-venue em {
+    color: var(--global-text-color-light);
+  }
+
+  .pub-note {
+    font-size: 0.9rem;
+  }
+
+  .pub-selected {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--global-text-color);
+
+    &::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--site-warm);
+    }
+  }
+}
+
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 1.25rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+
+  a,
+  .pub-toggle {
+    padding: 0.3rem 0;
+    color: var(--global-theme-color);
+  }
+
+  .pub-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+
+    // Small chevron that turns when the panel is open.
+    &::after {
+      content: "";
+      width: 0.36rem;
+      height: 0.36rem;
+      border: solid currentcolor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    &[aria-expanded="true"]::after {
+      transform: translateY(1px) rotate(225deg);
+    }
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .pub-cites {
+    margin-left: auto;
+    color: var(--global-text-color-light);
+  }
+}
+
+.pub-panel {
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  background: var(--site-wash);
+  animation: panel-in 0.25s ease;
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  figure.highlight,
+  pre {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+
+  pre code {
+    color: var(--global-text-color);
+  }
+
+  .highlight span {
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  .highlight .na {
+    color: var(--global-text-color-light);
+  }
+
+  .highlight .nc,
+  .highlight .nl {
+    color: var(--global-theme-color);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .pub-filters {
+    padding-left: 0;
+  }
+
+  .pub-search {
+    max-width: none;
+  }
+
+  .pub .pub-title {
+    text-wrap: pretty;
+  }
+
+  .publications,
+  .publications .pub-year {
+    display: block;
+  }
+
+  .publications {
+    .pub-year > h2.bibliography {
+      position: static;
+    }
+
+    h2.bibliography {
+      padding-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.6rem;
+    }
+  }
+
+  .pub-actions .pub-cites {
+    margin-left: 0;
+  }
 }

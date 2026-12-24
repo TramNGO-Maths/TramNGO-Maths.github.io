@@ -493,6 +493,30 @@ ninja-keys::part(ninja-input-wrapper) {
   background: var(--global-bg-color);
 }
 
+// Keyboard help under the search dialog, on pages where it is translated
+.search-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+  font-size: 0.75rem;
+
+  kbd {
+    margin-right: 0.35rem;
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+    background-color: var(--site-wash);
+    color: inherit;
+    font-size: 0.75rem;
+  }
+
+  kbd + kbd {
+    margin-left: -0.2rem;
+  }
+}
+
 // Books shelf
 
 figure.cover {

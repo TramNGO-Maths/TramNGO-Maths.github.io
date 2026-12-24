@@ -1,0 +1,7 @@
+{%- comment -%} Year range of a CV entry: "2016–2021", or "2024–present" when there is no end date. {%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign start_year = include.entry.start_date | append: '' | split: '-' | first -%}
+{%- assign end_year = include.entry.end_date | append: '' | split: '-' | first -%}
+{%- if start_year -%}
+  {{ start_year }}–{{ end_year | default: site.data.i18n[lang].cv.present }}
+{%- endif -%}

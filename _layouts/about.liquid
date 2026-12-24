@@ -1,80 +1,100 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+{% assign lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[lang] %}
+{% assign title_key = 'title' | append: t.suffix %}
+{% assign summary_key = 'summary' | append: t.suffix %}
+<div class="post home">
+  <header class="hero">
+    <div class="hero-text">
+      <h1 class="hero-name">
+        {{- site.first_name }}
+        <span class="text-nowrap">{{ site.middle_name }}</span>
+        {{ site.last_name -}}
+      </h1>
+      {% if page.role %}
+        <p class="hero-role">{{ page.role }}</p>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+      {% if page.subtitle %}
+        <p class="hero-affiliation">{{ page.subtitle }}</p>
+      {% endif %}
+      {% if page.lead %}
+        <div class="hero-lead">{{ page.lead | markdownify }}</div>
+      {% endif %}
+      {% if page.links %}
+        <ul class="hero-links">
+          {% for link in page.links %}
+            <li>
+              <a
+                {% if link.url contains '://' %}
+                  href="{{ link.url }}" target="_blank" rel="noopener"
+                {% else %}
+                  href="{{ link.url | relative_url }}"
+                {% endif %}
+              >
+                <i class="{{ link.icon }}" aria-hidden="true"></i>
+                <span>{{ link.label }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
+    {% if page.profile and page.profile.image %}
+      <div class="hero-aside">
+        <div class="hero-portrait">
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
           {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
+            include figure.liquid
+            loading="eager"
+            path=profile_image_path
+            class="img-fluid"
+            sizes="(min-width: 768px) 300px, 100vw"
+            alt=page.profile.image_alt
             cache_bust=true
           %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
+        </div>
+        {% if page.profile.address or page.profile.email %}
+          <address class="hero-address">
+            {% for line in page.profile.address %}
+              <span>{{ line }}</span>
+            {% endfor %}
+            {% if page.profile.email %}
+              <span class="hero-email">{{ page.profile.email }}</span>
+            {% endif %}
+          </address>
         {% endif %}
       </div>
     {% endif %}
+  </header>
 
-    <div class="clearfix">{{ content }}</div>
+  {% include path_figure.liquid %}
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+  <article>
+    <section class="section research" aria-labelledby="research-heading">
+      <h2 id="research-heading" class="section-title">{{ t.research }}</h2>
+      <div class="section-body">
+        {% for theme in site.data.research %}
+          <div class="theme{% unless theme.id %} is-plain{% endunless %}">
+            <h3 class="theme-title">{{ theme[title_key] | default: theme.title }}</h3>
+            {% if theme.summary %}
+              <p class="theme-summary">{{ theme[summary_key] | default: theme.summary }}</p>
+            {% endif %}
+            {% if theme.id %}
+              <div class="theme-works">
+                {% bibliography --group_by year --group_order descending --template bib_line --query @*[topic={{ theme.id }}]* %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <p class="section-more">
+          <a href="{{ t.publications_url | relative_url }}">{{ t.all_publications }}</a>
+        </p>
       </div>
-    {% endif %}
+    </section>
 
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
+    {{ content }}
   </article>
 </div>

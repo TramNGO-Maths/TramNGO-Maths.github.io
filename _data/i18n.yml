@@ -1,0 +1,181 @@
+# Interface text for the two versions of the site.
+# A page is French when its front matter says `lang: fr`, otherwise English.
+# Two pages with the same `ref` are translations of each other; the EN/FR switch
+# uses it. Page content itself lives in _pages/ (English) and _pages/fr/ (French).
+
+en:
+  suffix: "" # added to data field names, as in title / title_fr
+  home_url: /
+  publications_url: /publications/
+  brand_home: home
+  language: Language
+  nav_toggle: Toggle navigation
+  search: Search
+  search_title: Search (Ctrl K)
+  theme: Change theme
+  search_placeholder: Type to start searching
+  research: Research
+  all_publications: All publications
+  figure:
+    aria: One simulated Cox-Ingersoll-Ross path, computed on a coarse and on a fine time grid
+    coarse: Euler scheme, 8 steps
+    scheme: Euler scheme,
+    steps: steps
+    levels: Number of steps on the fine grid
+    new_path: New path
+    caption: >-
+      One Cox–Ingersoll–Ross path, mean-reverting to θ, simulated on a coarse and on a fine grid with the same Brownian motion.
+      This coupling is the starting point of multilevel Monte Carlo.
+    equation: d X t equals kappa times (theta minus X t) d t plus sigma square root of X t d W t
+  pubs:
+    type_group: Publication type
+    area_group: Research area
+    all: All
+    journal: Journal articles
+    preprints: Preprints
+    chapters: Book chapters
+    theses: Theses
+    search_label: Search publications
+    search_placeholder: Search title, author, journal
+    shown: "{shown} of {total} shown"
+    none: No publication matches. Clear a filter or change the search.
+    and: and
+    in: In
+    preprint: Preprint
+    book_chapter: Book chapter
+    chapter_word: Chapter
+    selected: Selected
+    abstract: Abstract
+    publisher: Publisher page
+    supplement: Supplement
+    slides: Slides
+    video: Video
+    website: Website
+    cited_by: Cited by %n
+    scholar_title: This publication on Google Scholar
+  cv:
+    data: cv # the file in _data/ that holds this version of the CV
+    profile: Profile
+    name: Name
+    title: Title
+    summary: Summary
+    email: Email
+    phone: Phone
+    address: Address
+    website: Website
+    experience: Experience
+    download: Download PDF
+    present: present
+
+fr:
+  suffix: _fr
+  home_url: /fr/
+  publications_url: /fr/publications/
+  brand_home: accueil
+  language: Langue
+  nav_toggle: Afficher ou masquer le menu
+  search: Rechercher
+  search_title: Rechercher (Ctrl K)
+  theme: Changer de thème
+  search_placeholder: Saisissez votre recherche
+  research: Recherche
+  all_publications: Toutes les publications
+  footer: >-
+    Créé avec <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> et
+    <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a>, hébergé par
+    <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+  figure:
+    aria: Une trajectoire simulée de Cox-Ingersoll-Ross, calculée sur une grille de temps grossière et sur une grille fine
+    coarse: Schéma d’Euler, 8 pas
+    scheme: Schéma d’Euler,
+    steps: pas
+    levels: Nombre de pas sur la grille fine
+    new_path: Nouvelle trajectoire
+    caption: >-
+      Une trajectoire de Cox–Ingersoll–Ross, qui revient vers sa moyenne θ, simulée sur une grille grossière et sur une grille fine avec le même
+      mouvement brownien. Ce couplage est le point de départ de la méthode de Multilevel Monte Carlo.
+    equation: d X t égale kappa fois (thêta moins X t) d t plus sigma racine carrée de X t d W t
+  pubs:
+    type_group: Type de publication
+    area_group: Axe de recherche
+    all: Toutes
+    journal: Articles de revues
+    preprints: Prépublications
+    chapters: Chapitres de livres
+    theses: Thèses et mémoires
+    search_label: Rechercher dans les publications
+    search_placeholder: Titre, auteur, revue
+    shown: "Publications affichées : {shown} sur {total}"
+    none: Aucune publication ne correspond. Retirez un filtre ou modifiez la recherche.
+    and: et
+    in: Dans
+    preprint: Prépublication
+    book_chapter: Chapitre de livre
+    chapter_word: Chapitre
+    selected: Sélection
+    abstract: Résumé
+    publisher: Page de l’éditeur
+    supplement: Supplément
+    slides: Diapositives
+    video: Vidéo
+    website: Site web
+    cited_by: Cité %n fois
+    scholar_title: Cette publication sur Google Scholar
+    # Values of the `type` and `month` fields of papers.bib.
+    types:
+      "PhD thesis": Thèse de doctorat
+      "Master 2 thesis": Mémoire de Master 2
+      "Graduate dissertation": Mémoire de fin d’études
+    months:
+      jan: janv.
+      feb: févr.
+      mar: mars
+      apr: avr.
+      may: mai
+      jun: juin
+      jul: juil.
+      aug: août
+      sep: sept.
+      oct: oct.
+      nov: nov.
+      dec: déc.
+  cv:
+    data: cv_fr
+    profile: Profil
+    name: Nom
+    title: Titre
+    summary: Présentation
+    email: Courriel
+    phone: Téléphone
+    address: Adresse
+    website: Site web
+    experience: Expériences
+    download: Télécharger le PDF
+    present: aujourd’hui
+    # Headings for the section names used in _data/cv_fr.yml.
+    sections:
+      Education: Formation
+      Interests: Domaines de recherche
+      Languages: Langues
+      Skills: Compétences informatiques
+  # Labels of the search dialog, by entry and by group.
+  search_dialog:
+    sections:
+      Navigation: Navigation
+      Socials: Profils
+      Theme: Thème
+    light-theme:
+      title: Passer au thème clair
+      description: Afficher le site avec le thème clair
+    dark-theme:
+      title: Passer au thème sombre
+      description: Afficher le site avec le thème sombre
+    system-theme:
+      title: Utiliser le thème du système
+      description: Afficher le site avec le thème du système
+    social-email:
+      title: Courriel
+    footer:
+      select: sélectionner
+      navigate: naviguer
+      close: fermer
