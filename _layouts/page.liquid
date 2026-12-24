@@ -14,7 +14,7 @@ layout: default
     <p class="post-description">{{ page.description }}</p>
   </header>
 
-  <article>
+  <article class="page-{{ page.ref | default: page.title | slugify }}">
     {{ content }}
   </article>
 

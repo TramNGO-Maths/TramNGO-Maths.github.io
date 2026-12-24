@@ -5,16 +5,28 @@ permalink: /assets/js/search-data.js
 const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
-ninja.data = [
+// Entries with a `lang` are shown only on pages in that language.
+const entries = [
   {%- for page in site.pages -%}
     {%- if page.permalink == '/' -%}{%- assign about_title = page.title | strip -%}{%- endif -%}
+    {%- if page.permalink == site.data.i18n.fr.home_url -%}{%- assign about_title_fr = page.title | strip -%}{%- endif -%}
   {%- endfor -%}
   {
     id: "nav-{{ about_title | slugify }}",
     title: "{{ about_title | truncatewords: 13 }}",
+    lang: "en",
     section: "Navigation",
     handler: () => {
       window.location.href = "{{ '/' | relative_url }}";
+    },
+  },
+  {
+    id: "nav-{{ about_title_fr | slugify }}",
+    title: "{{ about_title_fr | truncatewords: 13 }}",
+    lang: "fr",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "{{ site.data.i18n.fr.home_url | relative_url }}";
     },
   },
   {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
@@ -43,6 +55,7 @@ ninja.data = [
           {%- if p.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = p.url -%}{%- endif -%}
           id: "nav-{{ title | slugify }}",
           title: "{{ title | truncatewords: 13 }}",
+          lang: "{{ p.lang | default: site.lang }}",
           description: "{{ p.description | strip_html | strip_newlines | escape | strip }}",
           section: "Navigation",
           handler: () => {
@@ -339,3 +352,10 @@ ninja.data = [
     },
   {%- endif -%}
 ];
+
+// Keep the entries of the page's language and translate the shared ones.
+const pageLang = document.documentElement.lang;
+const labels = pageLang === "fr" ? {{ site.data.i18n.fr.search_dialog | jsonify }} : null;
+ninja.data = entries
+  .filter((entry) => !entry.lang || entry.lang === pageLang)
+  .map((entry) => (labels ? Object.assign(entry, labels[entry.id], { section: labels.sections[entry.section] || entry.section }) : entry));

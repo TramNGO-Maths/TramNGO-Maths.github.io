@@ -9,7 +9,7 @@ cv:
   address:
     street: 23 Bd de France
     city: Évry
-    region:  Île-de-France
+    region: Île-de-France
     postalCode: 91037 Evry CEDEX
     countryCode: FR
 
@@ -42,18 +42,18 @@ cv:
         position: Postdoctoral Fellow
         location: LaMME
         start_date: 2024
-        end_date: 
+        end_date:
         summary: I associated with the maths professors and continued to give lectures on campus.
         highlights:
           - Scholarship from the FMJH
 
-      - company: Federation of Mathematical Research of the Pays de la Loire FR2962 
+      - company: Federation of Mathematical Research of the Pays de la Loire FR2962
         position: Postdoctoral Researcher
         location: LMM
         start_date: 2023
         end_date: 2024
         highlights:
-          - PEPS 
+          - PEPS
 
       - company: Le Mans University
         position: Postdoctoral Researcher
@@ -63,7 +63,7 @@ cv:
         highlights:
           - Project ANR EFFI
 
-      - company: UniversitÉ de Rouen Normandie
+      - company: Université de Rouen Normandie
         position: Postdoctoral Researcher
         location: LMRS
         start_date: 2021
@@ -83,22 +83,22 @@ cv:
         start_date: 2019
         end_date: 2020
     #Awards:
-     # - title: Nobel Prize in Physics
-      #  authors:
-       #   - "Royal Swedish Academy of Sciences"
-        #date: 1921-11-01
-        #awarder: Royal Swedish Academy of Sciences
-        #url: https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/
-        #summary: The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'
+    # - title: Nobel Prize in Physics
+    #  authors:
+    #   - "Royal Swedish Academy of Sciences"
+    #date: 1921-11-01
+    #awarder: Royal Swedish Academy of Sciences
+    #url: https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/
+    #summary: The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'
 
-      #- title: Max Planck Medal
-      #  authors:
-      #    - "German Physical Society"
-      #  date: 2029
-      #  awarder: German Physical Society
-      #  summary: Awarded for outstanding scientific achievement
+    #- title: Max Planck Medal
+    #  authors:
+    #    - "German Physical Society"
+    #  date: 2029
+    #  awarder: German Physical Society
+    #  summary: Awarded for outstanding scientific achievement
 
-   # Publications:
+    # Publications:
     #  - title: Zur Elektrodynamik bewegter Körper
     #    authors:
     #      - Albert Einstein
@@ -139,7 +139,6 @@ cv:
       - name: English
         summary: "Fluent"
 
-
     Skills:
       - name: Programming
         icon: fa-solid fa-tag
@@ -161,20 +160,20 @@ cv:
 #        issuer: Stanford University
 #        icon: fa-solid fa-envelope
 
-  #  Projects:
-  #    - name: Quantum Computing
-  #      summary: Quantum computing is the use of quantum-mechanical phenomena such as superposition and entanglement to perform computation. Computers that perform quantum computations are known as quantum computers.
-  #      highlights:
-  #        - Quantum Teleportation
-  #        - Quantum Cryptography
-  #      start_date: 2018-01-01
-  #      end_date: 2018-01-01
+#  Projects:
+#    - name: Quantum Computing
+#      summary: Quantum computing is the use of quantum-mechanical phenomena such as superposition and entanglement to perform computation. Computers that perform quantum computations are known as quantum computers.
+#      highlights:
+#        - Quantum Teleportation
+#        - Quantum Cryptography
+#      start_date: 2018-01-01
+#      end_date: 2018-01-01
 
-    #References:
-    #  - name: Professor John Doe
-    #    icon: fa-solid fa-laptop
-    #    reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
+#References:
+#  - name: Professor John Doe
+#    icon: fa-solid fa-laptop
+#    reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
 
-    #  - name: Professor Jane Smith
-    #    icon: fa-solid fa-thumbtack
-    #    reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
+#  - name: Professor Jane Smith
+#    icon: fa-solid fa-thumbtack
+#    reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.

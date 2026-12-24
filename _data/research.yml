@@ -1,0 +1,22 @@
+# Research areas shown on the home page and used as topic filters on the
+# publications page. A publication joins an area when its entry in
+# _bibliography/papers.bib has the matching `topic = {...}` field.
+# Areas without an `id` are listed without publications.
+# `title_fr` and `summary_fr` are used on the French pages.
+- id: numerical
+  title: Numerical probability
+  summary: Multilevel Monte Carlo methods, discretisation schemes, functional limit theorems and central limit theorems.
+  title_fr: Probabilités numériques
+  summary_fr: Méthode de Multilevel Monte Carlo, schémas de discrétisation, théorèmes limites fonctionnels et théorèmes centraux limites.
+
+- id: inference
+  title: Statistical inference
+  summary: Parametric and non-parametric estimation, using sequential methods, the one-step method and associated kernels.
+  title_fr: Inférence statistique
+  summary_fr: Estimation paramétrique et non paramétrique, par des méthodes séquentielles, la méthode One-Step et des noyaux associés.
+
+- title: Statistics of processes in finance and biology
+  title_fr: Statistique des processus en finance et en biologie
+
+- title: Analysis and modelling of longitudinal data
+  title_fr: Analyse et modélisation des données longitudinales

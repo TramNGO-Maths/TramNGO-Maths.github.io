@@ -9,14 +9,8 @@
   content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"
 >
 
-<!-- Bootstrap & MDB -->
+<!-- Bootstrap (grid and navigation) -->
 <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
-<link
-  rel="stylesheet"
-  href="{{ site.third_party_libraries.mdb.url.css }}"
-  integrity="{{ site.third_party_libraries.mdb.integrity.css }}"
-  crossorigin="anonymous"
->
 
 {% if page.pretty_table %}
   <!-- Bootstrap Table -->
@@ -32,12 +26,9 @@
 <!-- Fonts & Icons -->
 <link defer rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
 <link defer rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url | bust_file_cache }}">
-<link
-  defer
-  rel="stylesheet"
-  type="text/css"
-  href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
->
+<!-- Self-hosted text fonts (declared in _sass/_fonts.scss) -->
+<link rel="preload" href="{{ '/assets/fonts/spectral-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/spectral-latin-300-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 <!-- Code Syntax Highlighting -->
 <link
@@ -76,6 +67,16 @@
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+{% if page.ref %}
+  <!-- The same page in the other language -->
+  {% assign versions = site.pages | where: 'ref', page.ref %}
+  {% for version in versions %}
+    <link rel="alternate" hreflang="{{ version.lang | default: site.lang }}" href="{{ version.url | absolute_url }}">
+    {% unless version.lang == 'fr' %}
+      <link rel="alternate" hreflang="x-default" href="{{ version.url | absolute_url }}">
+    {% endunless %}
+  {% endfor %}
+{% endif %}
 
 {% if site.enable_darkmode %}
   <!-- Dark Mode -->

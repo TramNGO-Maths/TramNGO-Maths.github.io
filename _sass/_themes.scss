@@ -6,27 +6,27 @@
 
 :root {
   color-scheme: light;
-  --global-bg-color: #{v.$white-color};
-  --global-code-bg-color: #{v.$code-bg-color-light};
-  --global-text-color: #{v.$black-color};
-  --global-text-color-light: #{v.$grey-color};
-  --global-theme-color: #{v.$purple-color};
-  --global-hover-color: #{v.$purple-color};
+  // Surfaces and accents of the site identity.
+  --site-wash: #f5f6fc;
+  --site-rule-strong: #c5cadd;
+  // Warm accent, used for graphics only (coarse grid in the home figure).
+  --site-warm: #b9720a;
+  --global-bg-color: #ffffff;
+  --global-code-bg-color: #f5f6fc;
+  --global-text-color: #171d37;
+  --global-text-color-light: #545c78;
+  --global-theme-color: #2a43b8;
+  --global-hover-color: #2a43b8;
   --global-hover-text-color: #{v.$white-color};
-  --global-footer-bg-color: #{v.$grey-color-dark};
-  --global-footer-text-color: #{v.$grey-color-light};
-  --global-footer-link-color: #{v.$white-color};
+  --global-footer-bg-color: #ffffff;
+  --global-footer-text-color: #545c78;
+  --global-footer-link-color: #2a43b8;
   --global-distill-app-color: #{v.$grey-color};
-  --global-divider-color: rgba(0, 0, 0, 0.1);
-  --global-card-bg-color: #{v.$white-color};
+  --global-divider-color: #e2e5f0;
+  --global-card-bg-color: #ffffff;
   --global-highlight-color: #{v.$red-color-dark};
-  --global-back-to-top-bg-color: rgba(
-    #{color.channel(v.$black-color, "red", v.$space: rgb)},
-    #{color.channel(v.$black-color, "green", v.$space: rgb)},
-    #{color.channel(v.$black-color, "blue", v.$space: rgb)},
-    0.4
-  );
-  --global-back-to-top-text-color: #{v.$white-color};
+  --global-back-to-top-bg-color: #171d37;
+  --global-back-to-top-text-color: #ffffff;
   --global-newsletter-bg-color: #{v.$white-color};
   --global-newsletter-text-color: #{v.$black-color};
 
@@ -76,26 +76,24 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #{v.$grey-color-dark};
-  --global-code-bg-color: #{v.$code-bg-color-dark};
-  --global-text-color: #{v.$grey-color-light};
-  --global-text-color-light: #{v.$grey-color};
-  --global-theme-color: #{v.$cyan-color};
-  --global-hover-color: #{v.$cyan-color};
+  --site-wash: #19213f;
+  --site-rule-strong: #43507f;
+  --site-warm: #f0ac4a;
+  --global-bg-color: #111730;
+  --global-code-bg-color: #19213f;
+  --global-text-color: #e8ebf7;
+  --global-text-color-light: #a9b0cc;
+  --global-theme-color: #9dadff;
+  --global-hover-color: #9dadff;
   --global-hover-text-color: #{v.$white-color};
-  --global-footer-bg-color: #{v.$grey-color-light};
-  --global-footer-text-color: #{v.$grey-color-dark};
-  --global-footer-link-color: #{v.$black-color};
+  --global-footer-bg-color: #111730;
+  --global-footer-text-color: #a9b0cc;
+  --global-footer-link-color: #9dadff;
   --global-distill-app-color: #{v.$grey-color-light};
-  --global-divider-color: #424246;
-  --global-card-bg-color: #{v.$grey-900};
-  --global-back-to-top-bg-color: rgba(
-    #{color.channel(v.$white-color, "red", v.$space: rgb)},
-    #{color.channel(v.$white-color, "green", v.$space: rgb)},
-    #{color.channel(v.$white-color, "blue", v.$space: rgb)},
-    0.5
-  );
-  --global-back-to-top-text-color: #{v.$black-color};
+  --global-divider-color: #2a3359;
+  --global-card-bg-color: #19213f;
+  --global-back-to-top-bg-color: #e8ebf7;
+  --global-back-to-top-text-color: #111730;
   --global-newsletter-bg-color: #{v.$grey-color-light};
   --global-newsletter-text-color: #{v.$grey-color-dark};
 
