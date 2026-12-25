@@ -1,4 +1,33 @@
 {% if site.bib_search %}
-  <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter">
+  {% assign lang = page.lang | default: site.lang %}
+  {% assign t = site.data.i18n[lang] %}
+  {% assign title_key = 'title' | append: t.suffix %}
+  <!-- Publication filters (shown when JavaScript runs) -->
+  <div class="pub-filters" hidden>
+    <div class="pub-filter-group" role="group" aria-label="{{ t.pubs.type_group }}">
+      <button type="button" data-filter="kind" data-value="" aria-pressed="true">{{ t.pubs.all }}</button>
+      <button type="button" data-filter="kind" data-value="journal" aria-pressed="false">{{ t.pubs.journal }}</button>
+      <button type="button" data-filter="kind" data-value="preprint" aria-pressed="false">{{ t.pubs.preprints }}</button>
+      <button type="button" data-filter="kind" data-value="chapter" aria-pressed="false">{{ t.pubs.chapters }}</button>
+      <button type="button" data-filter="kind" data-value="thesis" aria-pressed="false">{{ t.pubs.theses }}</button>
+    </div>
+    <div class="pub-filter-row">
+      <div class="pub-filter-group" role="group" aria-label="{{ t.pubs.area_group }}">
+        {% for theme in site.data.research %}
+          {% if theme.id %}
+            <button type="button" data-filter="topic" data-value="{{ theme.id }}" aria-pressed="false">
+              {{ theme[title_key] | default: theme.title }}
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <label class="pub-search">
+        <span class="sr-only">{{ t.pubs.search_label }}</span>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" placeholder="{{ t.pubs.search_placeholder }}">
+      </label>
+    </div>
+    <p class="pub-status" role="status" data-shown="{{ t.pubs.shown }}" data-none="{{ t.pubs.none }}"></p>
+  </div>
+  <script defer src="{{ '/assets/js/publications.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}

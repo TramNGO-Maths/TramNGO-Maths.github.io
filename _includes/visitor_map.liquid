@@ -1,0 +1,57 @@
+{% comment %}
+  World map of visits, at the bottom of the home page. The figures come from
+  _data/visitors.json, which bin/fetch_visitors.py writes during deployment.
+  Nothing is output until a visit has been counted.
+{% endcomment %}
+{% assign visitors = site.data.visitors %}
+{% if site.goatcounter_code and visitors.countries.size > 0 %}
+  {% assign country_total = visitors.countries.size %}
+  <section class="section visitors" aria-labelledby="visitors-heading">
+    <h2 id="visitors-heading" class="section-title">{{ t.visitors.title }}</h2>
+    <div class="section-body">
+      <p class="visitors-summary">
+        <strong data-number="{{ visitors.total }}">{{ visitors.total }}</strong>
+        {% if visitors.total == 1 %}{{ t.visitors.visit }}{% else %}{{ t.visitors.visits }}{% endif %}
+        {{ t.visitors.from }}
+        <strong data-number="{{ country_total }}">{{ country_total }}</strong>
+        {% if country_total == 1 %}{{ t.visitors.country }}{% else %}{{ t.visitors.countries }}{% endif %}
+      </p>
+
+      <div
+        class="visitors-map"
+        data-map="{{ '/assets/json/world-map.json' | relative_url | bust_file_cache }}"
+        data-label="{{ t.visitors.map_label }}"
+        data-visit="{{ t.visitors.visit }}"
+        data-visits="{{ t.visitors.visits }}"
+      ></div>
+      <ul class="visitors-legend" aria-hidden="true">
+        <li class="is-level-1">1–4</li>
+        <li class="is-level-2">5–19</li>
+        <li class="is-level-3">20–99</li>
+        <li class="is-level-4">100+</li>
+      </ul>
+
+      <ol class="visitors-list">
+        {% for country in visitors.countries limit: 5 %}
+          {% include visitor_country.liquid %}
+        {% endfor %}
+      </ol>
+      {% if country_total > 5 %}
+        <details class="visitors-more">
+          <summary>{{ t.visitors.more }}</summary>
+          <ol class="visitors-list" start="6">
+            {% for country in visitors.countries offset: 5 %}
+              {% include visitor_country.liquid %}
+            {% endfor %}
+          </ol>
+        </details>
+      {% endif %}
+
+      <p class="visitors-note">
+        {{ t.visitors.note_before }}
+        <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>{{ t.visitors.note_after }}
+      </p>
+    </div>
+  </section>
+  <script defer src="{{ '/assets/js/visitor-map.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}

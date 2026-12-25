@@ -1,0 +1,26 @@
+---
+---
+{% assign lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[lang] %}
+<a class="work" href="{{ t.publications_url | relative_url }}#{{ entry.key }}">
+  <span
+    class="work-title"
+    {% if lang != 'en' %}
+      lang="en"
+    {% endif %}
+  >
+    {{- entry.title -}}
+  </span>
+  <span class="work-venue">
+    {%- if entry.school -%}
+      {{ t.pubs.types[entry.type] | default: entry.type }}
+    {%- elsif entry.booktitle -%}
+      {{ t.pubs.book_chapter }}
+    {%- elsif entry.journal == 'preprint' -%}
+      {{ t.pubs.preprint }}
+    {%- else -%}
+      {{ entry.journal }}
+    {%- endif -%}
+    , {{ entry.year -}}
+  </span>
+</a>

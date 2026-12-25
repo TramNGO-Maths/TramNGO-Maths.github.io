@@ -1,0 +1,5 @@
+{% comment %} One row of the list under the visitor map. `country`, `lang` come from the caller. {% endcomment %}
+<li data-code="{{ country.code }}" data-count="{{ country.count }}">
+  <span class="visitors-country">{{ site.data.country_names[country.code][lang] | default: country.code }}</span>
+  <span class="visitors-count" data-number="{{ country.count }}">{{ country.count }}</span>
+</li>

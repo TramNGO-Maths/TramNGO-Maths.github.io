@@ -1,11 +1,21 @@
 /******************************************************************************
- * Content
+ * Page frame
  ******************************************************************************/
-
 @use "variables" as v;
 
+:root {
+  // Width of the left column that holds years and section titles.
+  // Note: the production CSS minifier breaks calc()/clamp() that mix var() or
+  // "+", so combined lengths are written out as their own variables.
+  --margin-col: 11rem;
+  --col-gap: 2.5rem;
+  --indent: 13.5rem; // --margin-col + --col-gap
+  --outdent: -13.5rem;
+  --nav-height: 4rem;
+  --nav-offset: 5rem; // room left above an anchor target
+}
+
 body {
-  padding-bottom: 70px;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
 
@@ -15,44 +25,44 @@ body {
   h4,
   h5,
   h6 {
-    scroll-margin-top: 66px;
+    scroll-margin-top: var(--nav-offset);
   }
 }
 
 body.fixed-top-nav {
-  // Add some padding for the nav-bar.
-  padding-top: 57px;
+  padding-top: var(--nav-height);
 }
 
+// Footer stays at the bottom of short pages.
 body.sticky-bottom-footer {
-  // Remove padding below footer.
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   padding-bottom: 0;
-}
 
-.container {
-  max-width: v.$max-content-width;
-}
-
-// Profile
-.profile {
-  img {
+  > [role="main"] {
+    flex: 1 0 auto;
     width: 100%;
   }
 }
 
-// Content layout uses Bootstrap's grid system with responsive columns
-// Main content flows naturally through container-mt-5 and Bootstrap grid classes
-// See _layouts/default.liquid and _includes/projects.liquid for examples
+.container {
+  max-width: v.$max-content-width;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
 
-/******************************************************************************
- * Publications
- ******************************************************************************/
+[role="main"].container {
+  margin-top: 3.5rem !important;
+}
 
-// Publications layout is defined in _includes/bib_search.liquid
-// Uses jekyll-scholar for BibTeX parsing and Bootstrap cards for display
+@media (max-width: 767.98px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
 
-/*****************************************************************************
-* Projects
-*****************************************************************************/
-
-// TODO: redefine projects layout.
+  [role="main"].container {
+    margin-top: 2rem !important;
+  }
+}
