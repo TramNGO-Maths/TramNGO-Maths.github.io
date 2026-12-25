@@ -60,6 +60,9 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  # Rebuild once a day so that the visitor map stays up to date.
+  schedule:
+    - cron: "23 3 * * *"
 
 permissions:
   contents: write
@@ -88,6 +91,11 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - name: Fetch visitor counts 🌍
+        if: github.event_name != 'pull_request'
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 bin/fetch_visitors.py
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
