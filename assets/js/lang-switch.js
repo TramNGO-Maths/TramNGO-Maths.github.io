@@ -1,0 +1,1 @@
+!function(){"use strict";document.querySelectorAll("a[data-lang-switch]").forEach(function(t){function n(){t.setAttribute("href",o+window.location.search+window.location.hash)}var o=t.getAttribute("href");["pointerdown","focus","click"].forEach(function(o){t.addEventListener(o,n)})})}();
