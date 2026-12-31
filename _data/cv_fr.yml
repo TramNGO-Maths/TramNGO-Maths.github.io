@@ -4,15 +4,13 @@
 cv:
   name: Trâm T-B. Ngô
   label: Mathématicienne
-  email: thibaotram.ngo(at)univ-evry.fr
-  location: Évry, France
+  email: thi.ngo(at)ens-paris-saclay.fr
+  location: Gif-sur-Yvette, France
   summary: Probabiliste et statisticienne
 
   address:
-    street: 23 Bd de France
-    city: Évry
-    region: Île-de-France
-    postalCode: 91037 Évry CEDEX
+    street: "Centre Borelli (CNRS UMR9010) - DER Mathématiques, ENS Paris-Saclay, 4 avenue des Sciences"
+    postalCode: 91190 Gif-sur-Yvette, France
     countryCode: FR
 
   sections:
@@ -38,14 +36,23 @@ cv:
           - Bourse Erasmus+
 
     Experience:
+      - company: ENS Paris-Saclay
+        position: Post-doctorante
+        location: Centre Borelli
+        start_date: 2027
+        end_date:
+        highlights:
+          - Équipe de M. [Laurent Oudre](https://www.laurentoudre.fr/)
+
       - company: Université Évry Paris-Saclay
         position: Post-doctorante
         location: LaMME
         start_date: 2024
-        end_date:
+        end_date: 2026
         summary: J’ai collaboré avec les professeurs de mathématiques et continué à donner des cours sur le campus.
         highlights:
-          - Bourse de la FMJH
+          - Équipe de Mme Juhyun Park
+          - Financement de la FMJH
 
       - company: Fédération de recherche en mathématiques des Pays de la Loire FR2962
         position: Post-doctorante

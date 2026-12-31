@@ -3,18 +3,21 @@ layout: about
 title: Accueil
 permalink: /fr/
 lang: fr
-meta_description: Trâm Thi-Bao Ngô, probabiliste et statisticienne au LaMME, Université Évry Paris-Saclay. Recherche, publications, exposés et enseignement.
+meta_description: Trâm Thi-Bao Ngô, probabiliste et statisticienne au Centre Borelli, ENS Paris-Saclay. Recherche, publications, exposés et enseignement.
 ref: home
 
 # Top of the page
 role: Probabiliste et statisticienne
-subtitle: LaMME, Université Évry Paris-Saclay
+subtitle: Centre Borelli, ENS Paris-Saclay
 lead: >
-  Je suis actuellement post-doctorante au [LaMME](http://www.math-evry.cnrs.fr/doku.php#:~:text=Le%20laboratoire%20de%20Math%C3%A9matiques%20et%20Mod%C3%A9lisation%20d'%C3%89vry%20(LaMME)%20est%20une), Université d'Évry, dans l'équipe de Mme [Juhyun Park](http://www.math-evry.cnrs.fr/members/Jpark/welcome#:~:text=Juhyun%20Park.%20Ma%C3%AEtre%20de%20conf%C3%A9rence%20ENSIIE.%20ENSIIE.%20Laboratoire%20de%20Math%C3%A9matiques), avec un financement de la [FMJH](https://fondation-hadamard.fr/en/our-programs/transversal-programs/postdoc-fellowships/thematic-post-docs/).
+  Je suis actuellement post-doctorante au Centre Borelli, ENS Paris-Saclay, dans l'équipe de M. [Laurent Oudre](https://www.laurentoudre.fr/).
 
 links:
-  - label: CV (PDF)
+  - label: CV (en français)
     url: /assets/pdf/CV-Ngo.pdf
+    icon: fa-solid fa-file-lines
+  - label: CV (en anglais)
+    url: https://drive.google.com/file/d/18SBXheAdXIU4QiqlpGTP1_8e6kpOJ05q/view?usp=sharing
     icon: fa-solid fa-file-lines
   - label: Google Scholar
     url: https://scholar.google.com/citations?hl=vi&user=2Dsno8wAAAAJ
@@ -30,10 +33,11 @@ profile:
   image: tram.jpg
   image_alt: Trâm Ngô devant le Mont-Saint-Michel
   address:
-    - Bureau 403
-    - 23 Bd de France
-    - 91037 Évry CEDEX, France
-  email: thibaotram.ngo(at)univ-evry.fr
+    - Centre Borelli (CNRS UMR9010) - DER Mathématiques
+    - ENS Paris-Saclay
+    - 4 avenue des Sciences
+    - 91190 Gif-sur-Yvette, France
+  email: thi.ngo(at)ens-paris-saclay.fr
 ---
 
 <!-- Each entry is "years", then a line starting with ":" (a Markdown definition list). -->
@@ -44,7 +48,11 @@ profile:
 
 <div class="section-body" markdown="1">
 
-2024–aujourd'hui
+2027–aujourd'hui
+: **Post-doctorante**, Centre Borelli, ENS Paris-Saclay.
+Équipe de M. [Laurent Oudre](https://www.laurentoudre.fr/).
+
+2024–2026
 : **Post-doctorante**, [LaMME](<http://www.math-evry.cnrs.fr/doku.php#:~:text=Le%20laboratoire%20de%20Math%C3%A9matiques%20et%20Mod%C3%A9lisation%20d'%C3%89vry%20(LaMME)%20est%20une>), Université d'Évry.
 Équipe de Mme [Juhyun Park](http://www.math-evry.cnrs.fr/members/Jpark/welcome#:~:text=Juhyun%20Park.%20Ma%C3%AEtre%20de%20conf%C3%A9rence%20ENSIIE.%20ENSIIE.%20Laboratoire%20de%20Math%C3%A9matiques), avec un financement de la [FMJH](https://fondation-hadamard.fr/en/our-programs/transversal-programs/postdoc-fellowships/thematic-post-docs/).
 

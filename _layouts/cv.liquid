@@ -12,21 +12,38 @@ layout: default
 <div class="post cv-page">
   <header class="post-header cv-header">
     <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.cv_pdf %}
-      <a
-        class="button-link is-primary"
-        {% if page.cv_pdf contains '://' %}
-          href="{{ page.cv_pdf }}"
-        {% else %}
-          href="{{ page.cv_pdf | relative_url }}"
-        {% endif %}
-        target="_blank"
-        rel="noopener"
-      >
-        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-        <span>{{ page.cv_pdf_label | default: t.cv.download }}</span>
-      </a>
-    {% endif %}
+    <div class="cv-downloads">
+      {% if page.cv_pdf %}
+        <a
+          class="button-link is-primary"
+          {% if page.cv_pdf contains '://' %}
+            href="{{ page.cv_pdf }}"
+          {% else %}
+            href="{{ page.cv_pdf | relative_url }}"
+          {% endif %}
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+          <span>{{ page.cv_pdf_label | default: t.cv.download }}</span>
+        </a>
+      {% endif %}
+      {% if page.cv_pdf_alt %}
+        <a
+          class="button-link"
+          {% if page.cv_pdf_alt contains '://' %}
+            href="{{ page.cv_pdf_alt }}"
+          {% else %}
+            href="{{ page.cv_pdf_alt | relative_url }}"
+          {% endif %}
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+          <span>{{ page.cv_pdf_alt_label }}</span>
+        </a>
+      {% endif %}
+    </div>
   </header>
 
   <article>

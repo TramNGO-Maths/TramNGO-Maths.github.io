@@ -6,12 +6,15 @@ ref: home
 
 # Top of the page
 role: Probabilist and statistician
-subtitle: LaMME, Université Évry Paris-Saclay
+subtitle: Centre Borelli, ENS Paris-Saclay
 lead: >
-  I am currently a postdoctoral researcher at [LaMME](http://www.math-evry.cnrs.fr/doku.php#:~:text=Le%20laboratoire%20de%20Math%C3%A9matiques%20et%20Mod%C3%A9lisation%20d'%C3%89vry%20(LaMME)%20est%20une), Université d'Évry, working in the team of Mme. [Juhyun Park](http://www.math-evry.cnrs.fr/members/Jpark/welcome#:~:text=Juhyun%20Park.%20Ma%C3%AEtre%20de%20conf%C3%A9rence%20ENSIIE.%20ENSIIE.%20Laboratoire%20de%20Math%C3%A9matiques), funded by [FMJH](https://fondation-hadamard.fr/en/our-programs/transversal-programs/postdoc-fellowships/thematic-post-docs/).
+  I am currently a postdoctoral researcher at Centre Borelli, ENS Paris-Saclay, working in the team of M. [Laurent Oudre](https://www.laurentoudre.fr/).
 
 links:
-  - label: CV (PDF, in French)
+  - label: CV (in English)
+    url: https://drive.google.com/file/d/18SBXheAdXIU4QiqlpGTP1_8e6kpOJ05q/view?usp=sharing
+    icon: fa-solid fa-file-lines
+  - label: CV (in French)
     url: /assets/pdf/CV-Ngo.pdf
     icon: fa-solid fa-file-lines
   - label: Google Scholar
@@ -28,10 +31,11 @@ profile:
   image: tram.jpg
   image_alt: Trâm Ngô in front of Mont-Saint-Michel
   address:
-    - Office 403
-    - 23 Bd de France
-    - 91037 Evry CEDEX, France
-  email: thibaotram.ngo(at)univ-evry.fr
+    - Centre Borelli (CNRS UMR9010) - DER Mathématiques
+    - ENS Paris-Saclay
+    - 4 avenue des Sciences
+    - 91190 Gif-sur-Yvette, France
+  email: thi.ngo(at)ens-paris-saclay.fr
 ---
 
 <!-- Each entry is "years", then a line starting with ":" (a Markdown definition list). -->
@@ -42,7 +46,11 @@ profile:
 
 <div class="section-body" markdown="1">
 
-2024–present
+2027–present
+: **Postdoctoral researcher**, Centre Borelli, ENS Paris-Saclay.
+Team of M. [Laurent Oudre](https://www.laurentoudre.fr/).
+
+2024–2026
 : **Postdoctoral researcher**, [LaMME](<http://www.math-evry.cnrs.fr/doku.php#:~:text=Le%20laboratoire%20de%20Math%C3%A9matiques%20et%20Mod%C3%A9lisation%20d'%C3%89vry%20(LaMME)%20est%20une>), Université d'Évry.
 Team of Mme. [Juhyun Park](http://www.math-evry.cnrs.fr/members/Jpark/welcome#:~:text=Juhyun%20Park.%20Ma%C3%AEtre%20de%20conf%C3%A9rence%20ENSIIE.%20ENSIIE.%20Laboratoire%20de%20Math%C3%A9matiques), funded by [FMJH](https://fondation-hadamard.fr/en/our-programs/transversal-programs/postdoc-fellowships/thematic-post-docs/).
 
