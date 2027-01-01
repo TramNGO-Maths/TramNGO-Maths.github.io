@@ -45,16 +45,66 @@ layout: default
     {% if page.profile and page.profile.image %}
       <div class="hero-aside">
         <div class="hero-portrait">
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {%
-            include figure.liquid
-            loading="eager"
-            path=profile_image_path
-            class="img-fluid"
-            sizes="(min-width: 768px) 300px, 100vw"
-            alt=page.profile.image_alt
-            cache_bust=true
-          %}
+          {% comment %} Photos in assets/img/profile/ take turns with the main one. {% endcomment %}
+          {% assign extra_photos = '' | split: '' %}
+          {% assign sorted_files = site.static_files | sort: 'path' %}
+          {% for file in sorted_files %}
+            {% assign file_ext = file.extname | downcase %}
+            {% if file.path contains '/assets/img/profile/' %}
+              {% if file_ext == '.jpg' or file_ext == '.jpeg' or file_ext == '.png' %}
+                {% assign photo_url = file.path | relative_url %}
+                {% assign extra_photos = extra_photos | push: photo_url %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if extra_photos.size == 0 %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {%
+              include figure.liquid
+              loading="eager"
+              path=profile_image_path
+              class="img-fluid"
+              sizes="(min-width: 768px) 300px, 100vw"
+              alt=page.profile.image_alt
+              cache_bust=true
+            %}
+          {% else %}
+            {% assign main_photo = page.profile.image | prepend: '/assets/img/' | relative_url %}
+            {% assign full_name = site.first_name | append: ' ' | append: site.last_name %}
+            <img class="img-fluid hero-photo" alt="{{ page.profile.image_alt }}">
+            <noscript>
+              <style>
+                .hero-photo {
+                  display: none !important;
+                }
+              </style>
+              <img class="img-fluid" src="{{ main_photo }}" alt="{{ page.profile.image_alt }}">
+            </noscript>
+            <script>
+              (function () {
+                var photos = [{{ main_photo | jsonify }}].concat({{ extra_photos | jsonify }});
+                var img = document.querySelector('.hero-photo');
+                var index;
+                try {
+                  var last = parseInt(localStorage.getItem('hero-photo'), 10);
+                  index = isNaN(last) ? 0 : (last + 1) % photos.length;
+                  localStorage.setItem('hero-photo', index);
+                } catch (error) {
+                  index = Math.floor(Math.random() * photos.length);
+                }
+                var original = photos[index];
+                if (index > 0) {
+                  img.classList.add('is-extra');
+                  img.alt = {{ full_name | jsonify }};
+                }
+                img.onerror = function () {
+                  img.onerror = null;
+                  img.src = original;
+                };
+                img.src = original.replace(/\.[^./]+$/, '-800.webp');
+              })();
+            </script>
+          {% endif %}
         </div>
         {% if page.profile.address or page.profile.email %}
           <address class="hero-address">
